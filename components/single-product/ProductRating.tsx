@@ -1,5 +1,5 @@
 import {FaStar} from "react-icons/fa"
-function ProductRating({ productID }: { productId: string }) {
+function ProductRating({ productID }: { productID: string }) {
   const rating = 4.2
   const count = 25
   const className = `flex gap-1 items-center text-md mt-1 mb-4 `

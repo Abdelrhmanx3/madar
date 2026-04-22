@@ -37,7 +37,7 @@ async function SingleProductPage({
                         </h1>
                         <FavoriteToggleButton productID={id} />
                     </div>
-                    <ProductRating productId={id} />
+                    <ProductRating productID={id} />
                     <h4 className="text-xl mt-2">{company}</h4>
                     <p className="mt-3 text-md bg-muted inline-block p-2 rounded-md">
                         {dollarsAmount}
