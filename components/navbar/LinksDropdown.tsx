@@ -1,3 +1,4 @@
+"use client";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -10,34 +11,65 @@ import { links } from "@/utils/NavLinks";
 import Link from "next/link";
 import { buttonVariants } from "../ui/button";
 import { cn } from "@/lib/utils";
+import SignOutLink from "./SignOutLink";
+import UserIcon from "./UserIcon";
+import { SignInButton, SignUpButton, useUser } from "@clerk/nextjs";
+
 function LinksDropdown() {
+    const { isSignedIn, user, isLoaded } = useUser();
     return (
         <DropdownMenu>
             <DropdownMenuTrigger
                 className={cn(
-                    buttonVariants({ variant: "outline", size: "icon" }),
-                    "flex gap-4 max-w-9 p-2 h-9",
-                )}
+                    buttonVariants({ variant: "outline" }),
+                    "flex gap-4  p-2 h-9",
+                )} 
             >
                 <LuAlignLeft className="w-6 h-6" />
+                <UserIcon imageUrl={user?.imageUrl} />
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 className={"w-48"}
                 align="start"
                 sideOffset={10}
             >
-                {links.map((link) => {
-                    return (
-                        <DropdownMenuItem key={link.href}>
-                            <Link
-                                href={link.href}
-                                className="capitalize w-full"
-                            >
-                                {link.label}
-                            </Link>
+                {isSignedIn && isLoaded ? (
+                    <div>
+                        {links.map((link) => {
+                            return (
+                                <DropdownMenuItem key={link.href}>
+                                    <Link
+                                        href={link.href}
+                                        className="capitalize w-full"
+                                    >
+                                        {link.label}
+                                    </Link>
+                                </DropdownMenuItem>
+                            );
+                        })}
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>
+                            <SignOutLink />
                         </DropdownMenuItem>
-                    );
-                })}
+                    </div>
+                ) : (
+                    <>
+                        <DropdownMenuItem>
+                            <SignInButton mode="modal">
+                                <button className="w-full text-left">
+                                    Login
+                                </button>
+                            </SignInButton>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                            <SignUpButton mode="modal">
+                                <button className="w-full text-left">
+                                    Register
+                                </button>
+                            </SignUpButton>
+                        </DropdownMenuItem>
+                    </>
+                )}
             </DropdownMenuContent>
         </DropdownMenu>
     );

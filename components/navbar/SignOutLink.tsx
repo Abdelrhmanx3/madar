@@ -1,6 +1,21 @@
+"use client";
+import { SignOutButton } from "@clerk/nextjs";
+import Link from "next/link";
+import { toast } from "sonner";
 function SignOutLink() {
-  return (
-    <div>SignOutLink</div>
-  )
+    const handleSignOut = () => {
+        toast("Logout Successful");
+    };
+    return (
+        <SignOutButton>
+            <Link
+                href={"/"}
+                className="w-full text-left"
+                onClick={handleSignOut}
+            >
+                Logout
+            </Link>
+        </SignOutButton>
+    );
 }
-export default SignOutLink
+export default SignOutLink;

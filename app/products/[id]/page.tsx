@@ -19,7 +19,7 @@ async function SingleProductPage({
             <BreadCrumbs name={product.name} />
             <div className="mt-6 grid gap-y-8 lg:grid-cols-2 lg:gap-x-16">
                 {/* IMAGE FIRST COL */}
-                <div className="relative h-full">
+                <div className="relative lg:h-full h-96">
                     <Image
                         src={image}
                         alt={name}
