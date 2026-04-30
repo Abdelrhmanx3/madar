@@ -2,14 +2,20 @@ import hero1 from "@/public/images/hero1.jpg";
 import hero2 from "@/public/images/hero2.jpg";
 import hero3 from "@/public/images/hero3.jpg";
 import hero4 from "@/public/images/hero4.jpg";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../ui/carousel";
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from "../ui/carousel";
 import { Card, CardContent } from "../ui/card";
 import Image from "next/image";
 const carouselImage = [hero1, hero2, hero3, hero4];
 function HeroCarousel() {
     return (
         <div className="hidden lg:block w-150 px-16">
-            <Carousel opts={{loop:true}}>
+            <Carousel opts={{ loop: true }}>
                 <CarouselContent>
                     {carouselImage.map((image, index) => {
                         return (
@@ -17,9 +23,11 @@ function HeroCarousel() {
                                 <Card>
                                     <CardContent>
                                         <Image
+                                            loading="eager"
                                             src={image}
                                             alt="hero"
                                             className="w-full h-100 "
+                                            priority={index === 0}
                                         />
                                     </CardContent>
                                 </Card>
@@ -27,8 +35,8 @@ function HeroCarousel() {
                         );
                     })}
                 </CarouselContent>
-                <CarouselNext/>
-                <CarouselPrevious/>
+                <CarouselNext />
+                <CarouselPrevious />
             </Carousel>
         </div>
     );

@@ -14,16 +14,16 @@ import { cn } from "@/lib/utils";
 import SignOutLink from "./SignOutLink";
 import UserIcon from "./UserIcon";
 import { SignInButton, SignUpButton, useUser } from "@clerk/nextjs";
-
-function LinksDropdown() {
+function LinksDropdown({ isAdmin }: { isAdmin: boolean }) {
     const { isSignedIn, user, isLoaded } = useUser();
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger
                 className={cn(
                     buttonVariants({ variant: "outline" }),
-                    "flex gap-4  p-2 h-9",
-                )} 
+                    "flex gap-4  p-2 h-10! items-center",
+                )}
             >
                 <LuAlignLeft className="w-6 h-6" />
                 <UserIcon imageUrl={user?.imageUrl} />
@@ -36,6 +36,8 @@ function LinksDropdown() {
                 {isSignedIn && isLoaded ? (
                     <div>
                         {links.map((link) => {
+                            if (link.label === "dashboard" && !isAdmin)
+                                return null;
                             return (
                                 <DropdownMenuItem key={link.href}>
                                     <Link

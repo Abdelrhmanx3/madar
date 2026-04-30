@@ -18,7 +18,7 @@ async function main() {
                 company: product.company,
                 description: product.description,
                 // معالجة فرق التسمية بين ملف الـ JSON والسكيما (feature vs featured)
-                feature: product.featured || product.feature || false,
+                feature: product.feature || product.feature || false,
                 image: product.image,
                 price: product.price,
                 clerkID: "seed_user_123",

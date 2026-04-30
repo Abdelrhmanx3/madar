@@ -1,10 +1,13 @@
-import { MdFavorite } from "react-icons/md";
-import { Button } from '../ui/button'
-function FavoriteToggleButton({productID} : {productID : string}) {
-  return (
-      <Button variant={'outline'} size={"default"}>
-        <MdFavorite/>
-      </Button>
-  )
+import { auth } from "@clerk/nextjs/server";
+import { CardSignInButton } from "../form/Buttons";
+import { fetchFavoriteId } from "@/utils/action";
+import FavoriteToggleForm from "./FavoriteToggleForm";
+async function FavoriteToggleButton({ productId }: { productId: string }) {
+    const { userId } = await auth();
+    if (!userId) return <CardSignInButton />;
+    const favoriteId = await fetchFavoriteId({ productId });
+    return (
+        <FavoriteToggleForm productId={productId} favoriteId={favoriteId} />
+    );
 }
-export default FavoriteToggleButton
+export default FavoriteToggleButton;

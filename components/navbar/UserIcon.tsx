@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { LuUser } from "react-icons/lu";
-
+import { FaUserCircle } from "react-icons/fa";
 function UserIcon({ imageUrl }: { imageUrl?: string }) {
     if (imageUrl) {
         return (
@@ -13,7 +12,9 @@ function UserIcon({ imageUrl }: { imageUrl?: string }) {
             />
         );
     }
-    return <LuUser className="w-6 h-6 rounded-full text-foreground" />;
+    return (
+        <FaUserCircle className="rounded-full text-indigo-400 h-6! w-6! " />
+    );
 }
 
 export default UserIcon;

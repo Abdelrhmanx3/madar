@@ -1,10 +1,14 @@
 import BreadCrumbs from "@/components/single-product/BreedCrumbs";
-import { fetchSingleProduct } from "@/utils/action";
+import { fetchSingleProduct, findExistingReview } from "@/utils/action";
 import Image from "next/image";
 import { formatCurrency } from "@/utils/format";
 import FavoriteToggleButton from "@/components/product/FavoriteToggleButton";
 import AddToCart from "@/components/single-product/AddToCart";
 import ProductRating from "@/components/single-product/ProductRating";
+import ShareButton from "@/components/single-product/ShareButton";
+import SubmitReview from "@/components/reviews/SubmitReview";
+import ProductReviews from "@/components/reviews/ProductReviews";
+import { auth } from "@clerk/nextjs/server";
 async function SingleProductPage({
     params,
 }: {
@@ -14,6 +18,9 @@ async function SingleProductPage({
     const product = await fetchSingleProduct(id);
     const { name, image, company, description, price } = product;
     const dollarsAmount = formatCurrency(price);
+    const { userId } = await auth();
+    const reviewDoesNotExist =
+        userId && !(await findExistingReview(userId, id));
     return (
         <section>
             <BreadCrumbs name={product.name} />
@@ -35,9 +42,12 @@ async function SingleProductPage({
                         <h1 className="capitalize text-3xl font-bold">
                             {name}
                         </h1>
-                        <FavoriteToggleButton productID={id} />
+                        <div className="flex items-center gap-x-2">
+                            <FavoriteToggleButton productId={id} />
+                            <ShareButton name={product.name} productId={id} />
+                        </div>
                     </div>
-                    <ProductRating productID={id} />
+                    <ProductRating productId={id} />
                     <h4 className="text-xl mt-2">{company}</h4>
                     <p className="mt-3 text-md bg-muted inline-block p-2 rounded-md">
                         {dollarsAmount}
@@ -45,9 +55,11 @@ async function SingleProductPage({
                     <p className="mt-6 leading-8 text-muted-foreground">
                         {description}
                     </p>
-                    <AddToCart productID={id} />
+                    <AddToCart productId={id} />
                 </div>
             </div>
+            <ProductReviews productId={id} />
+            {reviewDoesNotExist && <SubmitReview productId={id} />}
         </section>
     );
 }

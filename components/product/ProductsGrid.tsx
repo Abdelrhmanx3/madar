@@ -38,7 +38,7 @@ function ProductsGrid({ products }: { products: Product[] }) {
                             </Card>
                         </Link>
                         <div className="absolute top-3 right-3 z-5 gb">
-                        <FavoriteToggleButton productID={productId}/>
+                        <FavoriteToggleButton productId={productId}/>
                         </div>
                     </article>
                 );

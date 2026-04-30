@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    experimental: {
+        serverActions: {
+            bodySizeLimit: '5mb',
+        },
+    },
     images: {
         remotePatterns: [
             {
@@ -11,8 +16,11 @@ const nextConfig: NextConfig = {
                 protocol: 'https',
                 hostname: "img.clerk.com",
             },
+            {
+                protocol: 'https',
+                hostname: 'pvymldkkkbbnujkuvgxn.supabase.co',
+            }
         ],
     },
 };
-
 export default nextConfig;

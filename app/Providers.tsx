@@ -6,7 +6,6 @@ function Providers({ children }: { children: React.ReactNode }) {
         <>
             <Toaster
                 position="top-center"
-                richColors
                 duration={3000}
                 visibleToasts={3}
                 expand
