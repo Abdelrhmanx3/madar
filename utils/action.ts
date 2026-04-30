@@ -456,11 +456,13 @@ export const createOrderAction = async (prevState: unknown, formData: FormData) 
   const user = await getAuthUser();
   let orderId: null | string = null;
   let cartId: null | string = null;
+  
   try {
     const cart = await fetchOrCreateCart({
       userId: user.id,
       error: true,
     });
+    const { currentCart } = await updateCart(cart)
     cartId = cart.id;
     await db.order.deleteMany({
       where: {
@@ -472,10 +474,10 @@ export const createOrderAction = async (prevState: unknown, formData: FormData) 
     const order = await db.order.create({
       data: {
         clerkId: user.id,
-        products: cart.numItemsInCart,
-        orderTotal: cart.orderTotal,
-        tax: cart.tax,
-        shipping: cart.shipping,
+        products: currentCart.numItemsInCart,
+        orderTotal: currentCart.orderTotal,
+        tax: currentCart.tax,
+        shipping: currentCart.shipping,
         email: user.emailAddresses[0].emailAddress,
       },
     });
