@@ -379,7 +379,7 @@ export const updateCart = async (cart: Cart) => {
     cartTotal += item.amount * item.product.price
   }
   const tax = cart.taxRate * cartTotal
-  const shipping = cartTotal ? cart.shipping : 0
+  const shipping = cartTotal ? 5 : 0
   const orderTotal = cartTotal + tax + shipping
   const currentCart = await db.cart.update({
     where: {
